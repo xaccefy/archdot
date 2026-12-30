@@ -18,6 +18,6 @@
 }
 {
     "label" : "logout",
-    "action" : "loginctl kill-session $XDG_SESSION_ID",
+    "action" : "hyprctl eval 'hl.dispatch(hl.dsp.exit())'",
     "text" : "Logout"
 }

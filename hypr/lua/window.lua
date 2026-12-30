@@ -1,20 +1,19 @@
 hl.config({
     general = {
-        -- dwm look (RazoBeckett rice): no gaps, square corners, cyan border
-        -- on the focused window.
-        gaps_in = 0,
-        gaps_out = 0,
-        border_size = 2,
+        -- macOS look: small gaps and a hairline translucent edge.
+        gaps_in = 4,
+        gaps_out = 8,
+        border_size = 1,
         col = {
-            active_border = "rgba(005577ff)",   -- dwm col_cyan (selected)
-            inactive_border = "rgba(444444ff)", -- dwm col_gray2 (normal)
+            active_border = "rgba(ffffff38)",
+            inactive_border = "rgba(ffffff1a)",
         },
-        -- dwm snap = 32: floating windows snap to monitor edges and sibling
-        -- windows within 32px while dragging.
+        -- dwm-style snap: floating windows snap to monitor edges and sibling
+        -- windows within 24px while dragging.
         snap = {
             enabled = true,
-            window_gap = 32,
-            monitor_gap = 32,
+            window_gap = 24,
+            monitor_gap = 24,
         },
         layout = "master",
     },
@@ -25,24 +24,13 @@ hl.window_rule({ match = { class = "^$", title = "^$", xwayland = true, float = 
 hl.window_rule({ match = { fullscreen = 1 }, idle_inhibit = "fullscreen" })
 
 hl.window_rule({
-    match = { class = "^(mpv|vlc|imv|zoom|com.obsproject.Studio|org.kde.kdenlive)$" },
-    opacity = "1 1",
-})
-
-hl.window_rule({
     match = { title = "^(Picture-in-Picture)$" },
     float = true,
     pin = true,
-    size = { 600, 338 },
+    size = { 450, 254 },
     keep_aspect_ratio = true,
     border_size = 0,
-    move = { "(monitor_w-window_w-40)", "(monitor_h*0.04)" },
-})
-
-hl.window_rule({
-    match = { class = "^(WebCord|discord)$", title = "^(Picture-in-Picture)$" },
-    float = true,
-    pin = true,
+    move = { "(monitor_w-window_w-30)", "(monitor_h*0.04)" },
 })
 
 hl.window_rule({ match = { title = "^(Open File)(.*)$" }, float = true })
@@ -59,26 +47,35 @@ hl.window_rule({
     match = { class = "^(xdg-desktop-portal-gtk|xdg-desktop-portal)$" },
     float = true,
     center = 1,
-    size = { 1040, 720 },
+    size = { 780, 540 },
 })
 
 hl.window_rule({
     match = { class = "^(pavucontrol)$" },
     float = true,
     center = 1,
-    size = { 900, 560 },
+    size = { 675, 420 },
 })
 
 hl.window_rule({
     match = { class = "^(nm-connection-editor)$" },
     float = true,
     center = 1,
-    size = { 960, 680 },
+    size = { 720, 510 },
 })
 
 hl.window_rule({
     match = { class = "^(blueman-manager)$" },
     float = true,
     center = 1,
-    size = { 980, 700 },
+    size = { 735, 525 },
 })
+
+-- Maximized windows sit flush under the bar: no corner cut-outs, edge or shadow.
+hl.window_rule({
+    match = { workspace = "f[1]", float = false },
+    rounding = 0,
+    border_size = 0,
+    no_shadow = true,
+})
+hl.workspace_rule({ workspace = "f[1]", gaps_out = 0, gaps_in = 0 })

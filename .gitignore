@@ -64,3 +64,8 @@ waybar/style.css
 
 # fish universal variables -- written at runtime
 fish/fish_variables
+
+# Host-specific device path and editor snapshots
+/hypr/intel-igpu
+/zed/settings_backup.json
+/fastfetch/config.jsonc.backup

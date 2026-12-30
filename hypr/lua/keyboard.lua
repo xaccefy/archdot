@@ -17,3 +17,6 @@ hl.config({
 })
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+
+-- AB13X USB headset adapter sends phantom volume-down presses; ignore its buttons (audio is unaffected).
+hl.device({ name = "generic-ab13x-usb-audio", enabled = false })

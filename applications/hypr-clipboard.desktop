@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Clipboard History
+Comment=Search and restore clipboard history (cliphist)
+Exec=@HOME@/.config/scripts/cliphist.sh
+Icon=edit-paste
+Terminal=false
+Categories=Utility;
+Keywords=clipboard;history;paste;cliphist;

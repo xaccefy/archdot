@@ -5,11 +5,11 @@ local config = {
     font_rules = {
         { intensity = 'Bold', font = wezterm.font('JetBrainsMono Nerd Font', { weight = 'Bold' }) },
     },
-    font_size = 16,
+    font_size = 12,
     default_cursor_style = 'SteadyBlock',
     window_background_opacity = 0.93,
     window_decorations = 'NONE',
-    window_frame = { font = wezterm.font('JetBrainsMono Nerd Font'), font_size = 13.5 },
+    window_frame = { font = wezterm.font('JetBrainsMono Nerd Font'), font_size = 10 },
     window_padding = { left = 10, right = 10, top = 10, bottom = 10 },
     leader = { key = 'b', mods = 'CTRL', timeout_milliseconds = 1000 },
     keys = {

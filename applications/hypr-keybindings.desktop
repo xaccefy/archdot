@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Keybindings
+Comment=Show all currently loaded Hyprland keybindings
+Exec=@HOME@/.config/hypr/scripts/keybindings.sh
+Icon=input-keyboard
+Terminal=false
+Categories=Utility;
+Keywords=keys;shortcuts;hyprland;

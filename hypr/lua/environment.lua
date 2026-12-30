@@ -7,6 +7,7 @@ hl.env("GTK_CSD", "0")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_STYLE_OVERRIDE", "kvantum")
+hl.env("QT_SCALE_FACTOR", "1")
 
 hl.env("LIBVA_DRIVER_NAME", "iHD")
 
@@ -14,7 +15,7 @@ hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("OZONE_PLATFORM", "auto")
 hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
-hl.env("XCURSOR_SIZE", "25")
+hl.env("XCURSOR_SIZE", "16")
 -- No HYPRCURSOR_*: no Bibata-Modern-Ice hyprcursor build is installed, so the
 -- vars made hyprland use a different cursor than every xcursor/GTK surface.
 -- Unset = one theme (Bibata-Modern-Ice) everywhere via the xcursor path.

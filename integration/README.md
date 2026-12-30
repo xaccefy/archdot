@@ -1,0 +1,1 @@
+The installer renders local launcher entries from applications and installs the user service. The shell aliases and browser flags are defaults for new installations. Existing versions stay local. Fontconfig uses IBM Plex Sans for interface text, Fira Code for monospace text and FiraCode Nerd Font Mono as a fallback for icons.

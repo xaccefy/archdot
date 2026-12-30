@@ -10,3 +10,4 @@ require("lua.keybinding")
 require("lua.animation")
 require("lua.custom")
 require("lua.flickering-fixes")
+require("lua.flat") -- last: overrides window.lua and decoration.lua

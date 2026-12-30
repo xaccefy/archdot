@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lock Screen
+Comment=Lock the session with hyprlock
+Exec=hyprlock
+Icon=system-lock-screen
+Terminal=false
+Categories=Utility;
+Keywords=lock;screen;hyprlock;security;

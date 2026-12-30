@@ -1,149 +1,122 @@
-/* 0.999 alpha on purpose: a fully opaque bar background makes GTK take the
-   opaque-region fast path, which fills the whole rect WITHOUT the
-   border-radius corner clip -- single frames render square during the frequent
-   redraws (runcat animates at up to 90fps). Sub-1.0 alpha forces the clipped
-   path every frame. Visually 0.1% is nothing; reports confirm this stops the
-   flicker (waybar #3882, maintainer-confirmed). */
-/* dwm (RazoBeckett rice) palette: SchemeNorm = #bbbbbb on #222222,
-   SchemeSel = #eeeeee on #005577. The selected tag is a SOLID cyan block --
-   that fill is the dwm look. Nothing else on the bar carries color. */
-@define-color bg      rgba(34, 34, 34, 0.999); /* col_gray1; sub-1.0 alpha keeps the corner-clip fix */
-@define-color fg      #bbbbbb;                 /* col_gray3 -- SchemeNorm fg */
-@define-color sel_bg  #005577;                 /* col_cyan  -- SchemeSel bg/border */
-@define-color sel_fg  #eeeeee;                 /* col_gray4 -- SchemeSel fg */
-@define-color brd     #444444;                 /* col_gray2 */
-@define-color dim     #6a6a6a;                 /* vacant tags: between gray2 and gray3 */
-
-@define-color white   #eeeeee;
-@define-color surface #222222;
-@define-color crust   #222222;                 /* text on light fills */
+/* macOS-style menu bar: translucent strip, white text, pill highlights. */
+@define-color bar     rgba(0, 0, 0, 0.22);
+@define-color popup   rgba(36, 36, 40, 0.94);
+@define-color hover   rgba(255, 255, 255, 0.16);
+@define-color active  rgba(255, 255, 255, 0.24);
+@define-color fg      #ffffff;
+@define-color dim     rgba(255, 255, 255, 0.60);
+@define-color line    rgba(255, 255, 255, 0.14);
 
 * {
-    font-family: "JetBrainsMono Nerd Font Mono", monospace;
-    font-size: 19px;
-    font-weight: normal; /* dwm draws bar text unbolded */
+    font-family: "JetBrainsMono Nerd Font Propo", monospace;
+    font-size: 14px;
+    font-weight: 500;
     outline: none;
+    box-shadow: none;
+    text-shadow: none;
+    min-height: 0;
 }
 
 window#waybar {
-    background-color: @bg;
+    background-color: @bar;
     color: @fg;
-    border: none;
-    border-radius: 0px; /* dwm: square edges, always */
-}
-
-tooltip {
-    color: @sel_fg;
-    background-color: @bg;
-    border: 1px solid @brd;
     border-radius: 0px;
 }
 
-/* dwm tags: occupied = plain grey text, selected = solid cyan block,
-   urgent = inverted block. Empty tags are hidden by config
-   (hide_vacant_tags -- no persistent-workspaces). */
-#workspaces button {
-    padding: 0 8px;
-    margin: 0;
-    color: @fg;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-}
-#workspaces button.active,
-#workspaces button.empty.active {
-    color: @sel_fg;
-    background-color: @sel_bg;
-    border-radius: 0;
-    opacity: 1;
-}
-#workspaces button.urgent {
-    color: @bg;
-    background-color: @fg;
-    border-radius: 0;
-}
-#workspaces button.empty {
-    color: @dim;
-}
-#workspaces button:hover {
-    background: @brd;
-    color: @sel_fg;
-}
-
-/* status modules: flat padding, per-module accents from the theme.sh
-   trio (blue #78a9ff / teal #08bdba / mauve #c6a0f6) + battery green. */
-#clock,
-#pulseaudio,
-#battery,
-#memory,
-#tray {
-    padding: 0 7px;
-    color: @fg;
-}
-#memory     { color: #08bdba; } /* teal  */
-#pulseaudio { color: #78a9ff; } /* blue -- same as the hyprlock accent */
-#battery    { color: #42be65;   /* green */
-              transition: color 200ms ease, background-color 200ms ease; }
-#clock      { color: #c6a0f6; } /* mauve */
-
-#battery.warning { color: #f1c21b; } /* carbon yellow */
-#battery.critical {
-    color: @bg;
-    background-color: @fg;
-}
-
-/* literal [ ] around the tray */
-#custom-trayl { padding: 0 0 0 4px; color: @fg; }
-#custom-trayr { padding: 0 4px 0 0; color: @fg; }
-#tray         { margin: 0; padding: 0 2px; }
-
-/* block separators: dim -- visible but quieter than the module text */
-#custom-sep1, #custom-sep2, #custom-sep3, #custom-sep4, #custom-sep5 {
-    color: @dim;
-    padding: 0 4px;
-}
-
-#custom-user {
-    padding: 0 4px 0 12px;
-    margin-right: 8px;
-    color: #78a9ff;
-    font-weight: bold;
-    font-size: 20px;
-}
-
-#custom-runcat {
-    color: @sel_fg;
-    font-family: 'runcat';
-    font-size: 38px;
-    margin-right: 4px;
-}
-
-/* dwm titlestyle=1 + winicon: focused window's icon and title sit dead
-   center. Kept SchemeNorm grey -- dwm's title area isn't colored. */
-#window {
-    padding: 0 8px;
-    color: @fg;
-}
-
-#memory,
-#pulseaudio,
-#tray {
-    margin: 0 2px;
-}
-
+tooltip,
 #tray menu {
-    background-color: @bg;
     color: @fg;
-    border: 1px solid @brd;
-    border-radius: 0;
+    background-color: @popup;
+    border: 1px solid @line;
+    border-radius: 8px;
     padding: 4px;
 }
 
+#custom-user,
+#custom-stats,
+#window,
+#pulseaudio,
+#battery,
+#clock,
+#tray {
+    margin: 3px 0;
+    padding: 0 8px;
+    border-radius: 5px;
+    color: @fg;
+}
+
+#custom-user {
+    margin-left: 8px;
+    padding: 0 9px;
+    font-size: 17px;
+}
+
+#window,
+#window label {
+    font-weight: 700;
+}
+
+#clock {
+    margin-right: 8px;
+}
+
+#custom-user:hover,
+#custom-stats:hover,
+#pulseaudio:hover,
+#battery:not(.critical):hover,
+#clock:hover {
+    background-color: @hover;
+}
+
+#workspaces {
+    margin: 3px 0 3px 5px;
+}
+
+#workspaces button {
+    padding: 0 7px;
+    margin: 0 1px;
+    color: @dim;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+}
+
+#workspaces button.empty {
+    color: rgba(255, 255, 255, 0.32);
+}
+
+#workspaces button:hover {
+    color: @fg;
+    background: @hover;
+}
+
+#workspaces button.active {
+    color: @fg;
+    background: @active;
+}
+
+#workspaces button.urgent {
+    color: @fg;
+    background: #ff453a;
+}
+
+#pulseaudio.muted {
+    color: @dim;
+}
+
+#battery.warning {
+    color: #ffd60a;
+}
+
+#battery.critical {
+    background-color: #ff453a;
+}
+
 #tray menuitem {
-    padding: 4px 8px;
+    padding: 3px 8px;
+    border-radius: 5px;
 }
 
 #tray menuitem:hover {
-    background-color: @sel_bg;
-    color: @sel_fg;
+    background-color: #0a84ff;
 }

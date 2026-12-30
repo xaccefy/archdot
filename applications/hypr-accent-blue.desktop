@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Lock screen accent — Blue
+Exec=@HOME@/.config/hypr/scripts/theme.sh blue
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;
+Keywords=accent;theme;color;blue;hyprlock;

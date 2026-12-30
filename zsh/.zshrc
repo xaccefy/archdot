@@ -127,8 +127,6 @@ rbenv() {
   rbenv "$@"
 }
 
-# Added by codebase-memory-mcp install
-
 # bun completions
 [ -s "/home/xaccefy/.bun/_bun" ] && source "/home/xaccefy/.bun/_bun"
 export BROWSER=helium-browser
@@ -143,7 +141,9 @@ export DISABLE_AUTOUPDATER=true
 # Zed: skip the NVIDIA Vulkan ICD on this hybrid laptop. Loading it blocks Zed's
 # main thread for ~1.4s per launch for a GPU Zed never selects. See
 # ~/.local/bin/zed-intel-gpu for details and how to switch back to the dGPU.
-zed() { command /home/xaccefy/.local/bin/zed-intel-gpu "$@"; }
+if [[ -x "$HOME/.local/bin/zed-intel-gpu" ]]; then
+  zed() { command "$HOME/.local/bin/zed-intel-gpu" "$@"; }
+fi
 
 # Local-only secrets and machine-specific settings. This file lives outside
 # the dotfiles repo on purpose: it holds API keys that must never be pushed
@@ -152,3 +152,21 @@ zed() { command /home/xaccefy/.local/bin/zed-intel-gpu "$@"; }
 
 # Devin CLI: start every session in Bypass (yolo) permission mode.
 export DEVIN_PERMISSION_MODE=bypass
+
+
+# Added by Antigravity CLI installer
+typeset -U path PATH
+path=("$HOME/.local/bin" $path)
+
+# .NET SDK (Octopus audit toolchain)
+export DOTNET_ROOT="$HOME/.dotnet"
+
+# RedCat skill library (opencode)
+export REDCAT_LIBRARY=/home/xaccefy/tools/redcat/library
+
+# Default editor (Zed; --wait blocks until the file is closed, required by OpenCode/git)
+export EDITOR="zed --wait"
+export VISUAL="zed --wait"
+
+# kimi-code
+export PATH="/home/xaccefy/.kimi-code/bin:$PATH"

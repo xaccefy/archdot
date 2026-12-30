@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Monitor: Toggle Mirror/Extend
+Comment=Toggle DP-1 external between mirroring the laptop and extended desktop
+Exec=@HOME@/.config/hypr/scripts/monitor.sh
+Icon=preferences-desktop-display
+Terminal=false
+Categories=Settings;
+Keywords=monitor;display;mirror;extend;external;dp-1;screen;

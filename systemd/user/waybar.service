@@ -1,0 +1,16 @@
+[Unit]
+Description=Waybar for Hyprland
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStartPre=%h/.config/waybar/scripts/render.sh
+ExecStart=/usr/bin/waybar -c %h/.config/waybar/config.jsonc -s %h/.config/waybar/style.css
+ExecReload=%h/.config/waybar/scripts/render.sh
+ExecReload=/usr/bin/kill -USR2 $MAINPID
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

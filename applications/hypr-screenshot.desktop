@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot
+Comment=Screenshot menu: area, screen, active window, edits
+Exec=@HOME@/.config/hypr/scripts/screenshot.sh
+Icon=applets-screenshooter
+Terminal=false
+Categories=Utility;
+Keywords=capture;grimblast;area;screen;

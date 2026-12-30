@@ -15,6 +15,8 @@ gsettings set "$gnome_schema" gtk-theme "$gtk_theme"
 gsettings set "$gnome_schema" icon-theme "$icon_theme"
 gsettings set "$gnome_schema" cursor-theme "$cursor_theme"
 gsettings set "$gnome_schema" font-name "$font_name"
+gsettings set "$gnome_schema" text-scaling-factor 1.0
+gsettings set "$gnome_schema" cursor-size "$cursor_size"
 gsettings set "$gnome_schema" font-antialiasing "rgba"
 gsettings set "$gnome_schema" font-hinting "full"
 gsettings set "$gnome_schema" font-rgba-order "rgb"

@@ -1,39 +1,39 @@
-/* wlogout — dwm theme */
+/* wlogout — macOS theme */
 
 window {
     font-family: "JetBrainsMono Nerd Font Mono", monospace;
-    font-size: 16pt;
-    color: #bbbbbb;
-    background-color: rgba(34, 34, 34, 0.92);
+    font-size: 12pt;
+    color: #ffffff;
+    background-color: rgba(20, 20, 24, 0.55);
 }
 
 button {
-    min-width: 170px;
-    min-height: 170px;
+    min-width: 128px;
+    min-height: 128px;
     background-repeat: no-repeat;
     background-position: center 36%;
     background-size: 34%;
     background-color: transparent;
-    border-radius: 0px;
+    border-radius: 11px;
     outline: none;
     border: 1px solid transparent;
     transition: background-color 0.10s ease, border-color 0.10s ease;
 }
 
 button:hover {
-    background-color: rgba(0, 85, 119, 0.25);
-    border-color: rgba(0, 85, 119, 0.60);
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.20);
 }
 
 button:active,
 button:focus {
     box-shadow: none;
-    border-color: #005577;
+    border-color: rgba(255, 255, 255, 0.35);
 }
 
 button span {
     font-size: 1.1em;
-    margin-top: 100px;
+    margin-top: 75px;
 }
 
 #lock {
@@ -44,18 +44,10 @@ button span {
     background-image: image(url("./icons/logout.png"));
 }
 
-#suspend {
-    background-image: image(url("./icons/sleep.png"));
-}
-
 #shutdown {
     background-image: image(url("./icons/power.png"));
 }
 
 #reboot {
     background-image: image(url("./icons/restart.png"));
-}
-
-#hibernate {
-    background-image: image(url("./icons/hibernate.png"));
 }

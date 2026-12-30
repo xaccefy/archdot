@@ -24,7 +24,7 @@ Options:
   --skip-services      Skip enabling system services
   --skip-shell         Skip changing default shell to zsh
   --enable-ly          Install/enable ly display manager service
-  --replace-conflicts  Replace known conflicting packages with this setup's choices
+  --replace-conflicts  Replace conflicting audio packages and mask Dunst for this user
   -h, --help           Show this help
 
 Examples:
@@ -236,24 +236,27 @@ install_packages() {
 
   local pacman_pkgs=(
     git base-devel jq pacman-contrib
-    zsh fzf zoxide fastfetch starship neovim tmux reflector maven unzip unrar 7zip
+    zsh fzf zoxide eza fastfetch starship neovim tmux reflector maven unzip unrar 7zip
     go rustup npm rbenv python python-pipx python2 ruff
     hyprland hyprlock
-    waybar rofi wl-clipboard cliphist mako
+    waybar rofi wl-clipboard cliphist mako btop ttf-iosevka-nerd
     polkit-gnome gnome-keyring xdg-desktop-portal-hyprland xdg-desktop-portal xdg-desktop-portal-gtk
     qt5-wayland qt6-wayland qt5ct qt6ct kvantum kvantum-qt5
     gnome-settings-daemon dconf glib2 xorg-xrdb
     pipewire pipewire-alsa pipewire-pulse wireplumber pavucontrol playerctl
     networkmanager network-manager-applet blueman bluez bluez-utils
     ghostty foot alacritty wezterm fish zed thunar spotify-launcher
-    ttf-jetbrains-mono-nerd ttf-fira-code otf-font-awesome noto-fonts noto-fonts-emoji papirus-icon-theme
+    ttf-ibm-plex ttf-firacode-nerd ttf-jetbrains-mono-nerd ttf-fira-code otf-font-awesome noto-fonts noto-fonts-emoji papirus-icon-theme
+    power-profiles-daemon desktop-file-utils xdg-utils nwg-look gvfs
     swappy grim slurp imagemagick qalculate-gtk xclip brightnessctl libnotify
   )
 
   (( ENABLE_LY )) && pacman_pkgs+=(ly)
 
   local aur_pkgs=(
-    zen-browser-bin
+    helium-browser-bin
+    grimblast-git
+    caffeine-ng
     webcord
     wlogout
     awww
@@ -306,7 +309,7 @@ install_packages() {
 deploy_dotfiles() {
   local config_dirs=(
     hypr waybar rofi wlogout swappy scripts ghostty foot mako alacritty wezterm
-    fastfetch gtk-4.0 zed nvim fontconfig
+    fastfetch gtk-4.0 zed fontconfig
   )
 
   run mkdir -p "$HOME/.config"
@@ -328,9 +331,6 @@ deploy_dotfiles() {
   link_path "$DOTFILES_DIR/zsh/.zshenv" "$HOME/.zshenv"
   link_path "$DOTFILES_DIR/gtkrc" "$HOME/.config/gtkrc"
   link_path "$DOTFILES_DIR/gtkrc-2.0" "$HOME/.config/gtkrc-2.0"
-  # Thunar wrapper: GDK_SCALE=2 so the GTK3 file manager is readable on the
-  # hi-dpi panel. On PATH as `thunar`, ahead of /usr/sbin/thunar.
-  link_path "$DOTFILES_DIR/scripts/thunar" "$HOME/.local/bin/thunar"
   # ~/.gtkrc-2.0 is deliberately NOT linked: nwg-look owns that path and
   # rewrites it ("export-gtkrc-20" in ~/.config/nwg-look/config). Linking it
   # to the repo would just have nwg-look overwrite a tracked file.
@@ -375,6 +375,10 @@ deploy_gtk3_config() {
   fi
 
   run mkdir -p "$dst"
+  if [[ -n $(ls -A "$dst") ]]; then
+    run mkdir -p "$BACKUP_DIR"
+    run cp -a "$dst" "$BACKUP_DIR/gtk3-previous"
+  fi
   run cp -a "$src/." "$dst/"
 
   if [[ -f "$src/bookmarks" ]]; then
@@ -424,7 +428,8 @@ deploy_qt_config() {
 
 deploy_default_wallpaper() {
   local dst="$HOME/Pictures/default.png"
-  local src="$DOTFILES_DIR/wallpapers/1920x1080-dark-linux.png"
+  local src="$DOTFILES_DIR/hypr/wallpapers/wallhaven-gwvrpe_2560x1440.png"
+  [[ -f "$src" ]] || src="$DOTFILES_DIR/wallpapers/1920x1080-dark-linux.png"
 
   [[ -f "$src" ]] || { warn "Default wallpaper not found: $src"; return 0; }
 
@@ -440,7 +445,7 @@ deploy_default_wallpaper() {
     fi
   fi
 
-  ensure_hyprlock_wallpaper "$dst"
+  ensure_hyprlock_wallpaper "$src"
 }
 
 ensure_hyprlock_wallpaper() {
@@ -482,8 +487,9 @@ enable_services() {
     return 0
   fi
 
-  local services=(NetworkManager.service bluetooth.service)
-  (( ENABLE_LY )) && services+=(ly.service)
+  enable_desktop_services
+  local services=(NetworkManager.service bluetooth.service power-profiles-daemon.service)
+  (( ENABLE_LY )) && services+=(ly@tty2.service)
 
   log "Enabling services"
   local service
@@ -539,6 +545,7 @@ validate_install() {
     ghostty_config="$DOTFILES_DIR/ghostty/config"
   fi
 
+  if (( DRY_RUN )); then return 0; fi
   if have_cmd hyprland && [[ -f "$hypr_config" ]]; then
     hyprland --verify-config --config "$hypr_config" >/tmp/dotfiles-hyprland-verify.log 2>&1 \
       && log "Hyprland config validation passed" \
@@ -580,6 +587,7 @@ main() {
   preflight
   install_packages || warn "Package installation had errors; continuing with configuration deployment."
   deploy_dotfiles
+  deploy_desktop
   deploy_default_wallpaper
   enable_services
   set_default_shell
@@ -587,4 +595,5 @@ main() {
   postflight
 }
 
+source "$DOTFILES_DIR/integration/deploy.bash"
 main "$@"

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Lock screen accent — DWM cyan (default)
+Exec=@HOME@/.config/hypr/scripts/theme.sh dwm
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Settings;
+Keywords=accent;theme;color;dwm;hyprlock;

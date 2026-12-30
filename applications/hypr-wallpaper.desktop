@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Next Wallpaper
+Comment=Cycle to the next wallpaper
+Exec=@HOME@/.config/hypr/scripts/random_wallpaper.sh
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Utility;
+Keywords=wallpaper;background;next;cycle;

@@ -35,7 +35,7 @@ cyan = "#00e5ff"
 white = "#f5f3ff"
 
 [font]
-size = 16
+size = 12
 
 [font.normal]
 family = "JetBrainsMono Nerd Font"
